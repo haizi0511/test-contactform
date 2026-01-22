@@ -2,7 +2,6 @@
 
 @section('css')
   <link rel="stylesheet" href="{{ asset('css/index.css') }}">
-</head>
 @endsection
 
 @section('content')
@@ -137,7 +136,16 @@
           </div>
           <div class="form__group-content">
             <div class="form__input--text">
-              <input type="text" name="category_id" placeholder="選択してください" value="{{ old('category_id') }}">
+              <select name="category_id">
+                  <option value="">選択してください</option>
+
+                  @foreach ($categories as $category)
+                      <option value="{{ $category->id }}"
+                          {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                          {{ $category->content }}
+                      </option>
+                  @endforeach
+              </select>
             </div>
             <div class="form__error">
               @error('name')

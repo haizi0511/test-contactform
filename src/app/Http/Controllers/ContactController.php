@@ -3,12 +3,16 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Contact;
+use App\Models\Category;
 
 class ContactController extends Controller
 {
     public function index()
     {
-        return view('index');
+        $categories = Category::all();
+        
+        return view('index', compact('categories'));
     }
 
     public function confirm(Request $request)
@@ -44,6 +48,9 @@ class ContactController extends Controller
         'category_id' => $request->category_id,
         'detail'     => $request->detail,
     ];
+
+    Contact::create($contact);
+
     return view('thanks');
     }
 }

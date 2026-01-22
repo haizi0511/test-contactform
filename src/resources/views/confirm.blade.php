@@ -69,7 +69,11 @@
           <button class="form__button-submit" type="submit">送信</button>
         </div>
       </form>
-    </div>
+      <div class="edit__button">
+        <a class="header-nav__button" href="/">
+          修正
+        </a>
+      </div>
   </main>
 </body>
 
