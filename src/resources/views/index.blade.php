@@ -18,11 +18,14 @@
           </div>
           <div class="form__group-content">
             <div class="form__input--name">
-              <input type="text" name="first_name" placeholder="例: 山田" value="{{ old('first_name') }}">
               <input type="text" name="last_name" placeholder="例: 太郎" value="{{ old('last_name') }}">
+              <input type="text" name="first_name" placeholder="例: 山田" value="{{ old('first_name') }}">
             </div>
             <div class="form__error">
-              @error('name')
+              @error('last_name')
+                {{ $message }} 
+              @enderror
+              @error('first_name')
                 {{ $message }} 
               @enderror
               <!--バリデーション機能 ↑　-->
@@ -53,7 +56,7 @@
               </label>
             </div>
             <div class="form__error">
-              @error('name')
+              @error('gender')
                 {{ $message }} 
               @enderror
               <!--バリデーション機能 ↑　-->
@@ -106,7 +109,7 @@
               <input type="text" name="address" placeholder="テスト太郎" value="{{ old('address') }}">
             </div>
             <div class="form__error">
-              @error('name')
+              @error('address')
                 {{ $message }} 
               @enderror
               <!--バリデーション機能 ↑　-->
@@ -120,12 +123,6 @@
           <div class="form__group-content">
             <div class="form__input--text">
               <input type="text" name="building" placeholder="テスト太郎" value="{{ old('building') }}">
-            </div>
-            <div class="form__error">
-              @error('name')
-                {{ $message }} 
-              @enderror
-              <!--バリデーション機能 ↑　-->
             </div>
           </div>
         </div>
@@ -148,7 +145,7 @@
               </select>
             </div>
             <div class="form__error">
-              @error('name')
+              @error('category_id')
                 {{ $message }} 
               @enderror
               <!--バリデーション機能 ↑　-->
@@ -163,6 +160,12 @@
           <div class="form__group-content">
             <div class="form__input--textarea">
               <textarea name="detail" placeholder="お問い合わせ内容をご記載ください"></textarea>
+            </div>
+            <div class="form__error">
+              @error('detail')
+                {{ $message }} 
+              @enderror
+              <!--バリデーション機能 ↑　-->
             </div>
           </div>
         </div>
