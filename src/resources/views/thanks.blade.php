@@ -10,4 +10,9 @@
         <h2>お問い合わせありがとうございます</h2>
       </div>
     </div>
+    <div class="home__button">
+        <a class="home__button" href="/">
+          HOME
+        </a>
+      </div>
 @endsection
