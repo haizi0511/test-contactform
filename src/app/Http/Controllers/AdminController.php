@@ -20,7 +20,7 @@ class AdminController extends Controller
     {
         $categories = Category::all();
 
-        $Contacts = Contact::with('category')
+        $contacts = Contact::with('category')
         ->categorySearch($request->category_id)
         ->keywordSearch($request->keyword)
         ->genderSearch($request->gender)

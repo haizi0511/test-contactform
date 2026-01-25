@@ -26,4 +26,8 @@ Route::get('/login', [AuthController::class,'login']);
 Route::middleware('auth')->group(function () {
     Route::get('/admin', [AdminController::class, 'admin']);
 });
-Route::get('/search', [AdminController::class,'search']);
+
+Route::middleware('auth')->group(function () {
+    Route::get('/search', [AdminController::class,'search']);
+});
+

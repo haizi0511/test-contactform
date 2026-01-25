@@ -25,21 +25,32 @@ class Contact extends Model
         return $this->belongsTo(Category::class);
     }
 
+        public function scopeKeywordSearch($query, $keyword)
+    {
+        if (!empty($keyword)) {
+            $query->where(function ($q) use ($keyword) {
+                $q->where('last_name', 'like', '%' . $keyword . '%')
+                ->orWhere('first_name', 'like', '%' . $keyword . '%')
+                ->orWhere('email', 'like', '%' . $keyword . '%');
+            });
+        }
+
+        return $query;
+    }
+
+    public function scopeCategorySearch($query, $category_id)
+    {
+        if (!empty($category_id)) {
+            $query->where('category_id', $category_id);
+        }
+
+        return $query;
+    }
+
     public function scopeGenderSearch($query, $gender)
     {
         if (!empty($gender)) {
             $query->where('gender', $gender);
-        }
-    }
-    public function scopeKeywordSearch($query, $keyword)
-    {
-        if (!empty($keyword)) {
-            $query->where(function ($q) use ($keyword) {
-                $q->where('first_name', 'like', '%' . $keyword . '%')
-                ->orWhere('last_name', 'like', '%' . $keyword . '%')
-                ->orWhere('email', 'like', '%' . $keyword . '%')
-                ->orWhere('detail', 'like', '%' . $keyword . '%');
-            });
         }
 
         return $query;
@@ -54,6 +65,8 @@ class Contact extends Model
         if (!empty($to)) {
             $query->whereDate('created_at', '<=', $to);
         }
+
+        return $query;
     }
 
 }
