@@ -31,3 +31,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/search', [AdminController::class,'search']);
 });
 
+Route::middleware('auth')->group(function () {
+    Route::get('/export', [AdminController::class,'export']);
+});
