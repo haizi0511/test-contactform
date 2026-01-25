@@ -14,7 +14,7 @@
       <option value="female" {{ request('gender') == 'female' ? 'selected' : '' }}>女性</option>
       <option value="other" {{ request('gender') == 'other' ? 'selected' : '' }}>その他</option>
      </select>
-     <select class="search-form__item-select" name="category_id">
+     <select class="search-form__item-select-category" name="category_id">
       <option value="">お問い合わせの種類</option>
         @foreach ($categories as $category)
           <option value="{{ $category->id }}"
@@ -23,58 +23,60 @@
 </option>
         @endforeach
      </select>
-     <input type="date" name="from_date" value="{{ request('from_date') }}">
-     <span>〜</span>
-     <input type="date" name="to_date" value="{{ request('to_date') }}">
+      <input class="search-form__item-select" type="date" name="from_date" value="{{ request('from_date') }}">
+      <span>〜</span>
+      <input class="search-form__item-select" type="date" name="to_date" value="{{ request('to_date') }}">
      <div class="search-form__button">
       <button class="search-form__button-submit" type="submit">検索</button>
-     </div>
-     <div class="search-form__button-reset">
-      <button class="search-form__button-reset-submit" type="reset">リセット</button>
+      <a href="/admin" class="search-form__button-submit-reset">リセット</a>
      </div>
    </div>
  </form>
- <form action="/export" method="get">
-  <!-- 検索条件をそのまま送る -->
-  <input type="hidden" name="keyword" value="{{ request('keyword') }}">
-  <input type="hidden" name="gender" value="{{ request('gender') }}">
-  <input type="hidden" name="category_id" value="{{ request('category_id') }}">
-  <input type="hidden" name="from_date" value="{{ request('from_date') }}">
-  <input type="hidden" name="to_date" value="{{ request('to_date') }}">
+ <div class="admin-toolbar">
+  <form action="/export" method="get">
+    <!-- 検索条件をそのまま送る -->
+    <input type="hidden" name="keyword" value="{{ request('keyword') }}">
+    <input type="hidden" name="gender" value="{{ request('gender') }}">
+    <input type="hidden" name="category_id" value="{{ request('category_id') }}">
+    <input type="hidden" name="from_date" value="{{ request('from_date') }}">
+    <input type="hidden" name="to_date" value="{{ request('to_date') }}">
 
-  <button type="submit">エクスポート</button>
-</form>
+    <button class="export__button" type="submit">エクスポート</button>
+  </form>
+  <div class="pagination">
+    {{ $contacts->links() }}
+  </div>
+ </div>
 
   <div class="Contact-table">
     <table class="Contact-table__inner">
-      <tr class="Contact-table__row">
-      <th class="Contact-table__header">
-         <span class="Contact-table__header-span">お名前</span>
-         <span class="Contact-table__header-span">性別</span>
-         <span class="Contact-table__header-span">メールアドレス</span>
-         <span class="Contact-table__header-span">お問い合わせの種類</span>
-       </th>
-      </tr>
-      @foreach ($contacts as $contact)
-      <tr class="Contact-table__row">
-        <td class="Contact-table__item">
-          <form class="update-form" >
-            <div class="update-form__item">
-              <input class="update-form__item-input" type="text" name="last_name" value="{{ $contact->last_name }}{{ $contact->first_name }}"/>
-            </div>
-            <div class="update-form__item">
-              <input class="update-form__item-input" type="text" name="gender" value="{{ $contact->gender }}"/>
-            </div>
-            <div class="update-form__item">
-              <input class="update-form__item-input" type="email" name="email" value="{{ $contact->email }}"/>
-            </div>
-            <div class="update-form__item">
-              <input class="update-form__item-input" type="text" name="category_id" value="{{ $contact->category_id }}"/>
-            </div>
-            <div class="update-form__item">
-              <input class="update-form__item-input" type="text" name="detail" value="{{ $contact->detail }}"/>
-            </div>
-            <div class="update-form__button">
+      <thead>
+        <tr class="Contact-table__row">
+          <th class="Contact-table__header">お名前</th>
+          <th class="Contact-table__header">性別</th>
+          <th class="Contact-table__header">メールアドレス</th>
+          <th class="Contact-table__header">お問い合わせの種類</th>
+          <th class="Contact-table__header"></th> {{-- 詳細ボタン用 --}}
+        </tr>
+      </thead>
+
+      <tbody>
+        @foreach ($contacts as $contact)
+        <tr class="Contact-table__row">
+          <td>{{ $contact->last_name }}　{{ $contact->first_name }}</td>
+
+          <td>
+            @if($contact->gender === 'male') 男性
+            @elseif($contact->gender === 'female') 女性
+            @else その他
+            @endif
+          </td>
+
+          <td>{{ $contact->email }}</td>
+
+          <td>{{ $contact->category->content }}</td>
+
+          <td>
             <button
               class="detail-btn"
               data-id="{{ $contact->id }}"
@@ -89,16 +91,14 @@
             >
               詳細
             </button>
-            </div>
-          </form>
-        </td>
-      </tr>
-      @endforeach
+          </td>
+        </tr>
+        @endforeach
+      </tbody>
     </table>
   </div>
 </div>
 <div class="modal" id="detail-modal">
-  <div class="modal-bg"></div>
 
   <div class="modal-content">
     <button class="modal-close">×</button>
@@ -114,7 +114,8 @@
       <dt>お問い合わせ内容</dt><dd id="m-detail"></dd>
     </dl>
 
-    <form method="post" action="/delete">
+    <form action="/delete" method="post">
+      @method('DELETE')
       @csrf
       <input type="hidden" name="contact_id" id="m-id">
       <button class="delete-btn">削除</button>

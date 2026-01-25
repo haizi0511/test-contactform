@@ -7,6 +7,8 @@
 .contact-form__heading {
     margin-bottom: 40px;
     text-align: center;
+    color: #8b7969;
+    font-family: 'Times New Roman', Times, serif;
 }
 
 .form {
@@ -19,6 +21,11 @@
     display: flex;
     justify-content: space-between;
     margin-bottom: 15px;
+    color: #8b7969;
+}
+
+.form__group-content {
+    width: 600px;
 }
 
 .form__label--required {
@@ -81,6 +88,16 @@
     text-align: center;
 }
 
+.form__input--text select {
+    width: 600px;
+    height: 40px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    appearance: none;
+    color: #8b7969;
+}
+
 .form__input--textarea textarea {
     width: 600px;
     height: 180px;
@@ -104,7 +121,7 @@
     height: 50px;
     border: none;
     border-radius: 3px;
-    background: #000;
+    background: #8b7969;
     color: #fff;
     cursor: pointer;
 }

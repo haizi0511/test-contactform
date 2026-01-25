@@ -11,7 +11,7 @@ class AdminController extends Controller
 {
     public function admin()
     {
-        $contacts = Contact::with('category')->get();
+        $contacts = Contact::with('category')->paginate(7);
         $categories = Category::all();
 
         return view('admin', compact('contacts','categories'));
@@ -26,14 +26,15 @@ class AdminController extends Controller
         ->keywordSearch($request->keyword)
         ->genderSearch($request->gender)
         ->dateSearch($request->from_date, $request->to_date)
-        ->get();
+        ->paginate(7)
+        ->withQueryString();
 
         return view('admin', compact('categories', 'contacts'));
 
     }
 
     public function export(Request $request)
-{
+    {
     $contacts = Contact::categorySearch($request->category_id)
         ->keywordSearch($request->keyword)
         ->genderSearch($request->gender)
@@ -65,5 +66,12 @@ class AdminController extends Controller
     }, 'contacts.csv', [
         'Content-Type' => 'text/csv; charset=Shift-JIS',
     ]);
-}
+    }
+
+    public function destroy(Request $request)
+    {
+        Contact::find($request->contact_id)->delete();
+
+        return redirect('/admin');
+    }
 }

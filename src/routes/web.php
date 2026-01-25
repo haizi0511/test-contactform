@@ -19,6 +19,7 @@ use App\Http\Controllers\AdminController;
 Route::get('/', [ContactController::class,'index']);
 Route::post('/confirm', [ContactController::class,'confirm']);
 Route::post('/thanks', [ContactController::class,'store']);
+Route::post('/back', [ContactController::class,'back']);
 
 Route::get('/register', [AuthController::class,'register']);
 Route::get('/login', [AuthController::class,'login']);
@@ -34,3 +35,8 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/export', [AdminController::class,'export']);
 });
+
+Route::middleware('auth')->group(function () {
+    Route::delete('/delete', [AdminController::class,'destroy']);
+});
+

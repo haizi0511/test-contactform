@@ -1,5 +1,10 @@
+body{
+    color: #8b7969;
+}
+
 .header {
     background: #ffffff;
+    border-bottom: 1px solid #cfc7c0;
 }
 
 .header__inner {
@@ -7,10 +12,36 @@
     padding: 20px 15px;
     max-width: 1230px;
     text-align: center;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .header__logo {
-    color: #d3ccc5;
+    color: #8b7969;
     text-decoration: none;
-    font-size: 24px;
+    font-size: 30px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.header-nav__item {
+    list-style: none;
+}
+
+.header-nav__button {
+    padding: 6px 14px;
+    border: 1px solid #a49b93;
+    border-radius: 3px;
+    background: #f3f3f3;
+    color: #a49b93;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.header-nav__button:hover {
+    background: #a49b93;
+    color: #fff;
 }

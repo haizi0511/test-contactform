@@ -23,7 +23,9 @@ class ContactController extends Controller
         'last_name'   => $request->last_name,
         'gender'      => $request->gender,
         'email'       => $request->email,
-        'tel'         => $request->tel1 . '-' . $request->tel2 . '-' . $request->tel3,
+        'tel1'        => $request->tel1,
+        'tel2'        => $request->tel2,
+        'tel3'        => $request->tel3,
         'address'     => $request->address,
         'building'    => $request->building,
         'category_id'  => $request->category_id,
@@ -55,4 +57,9 @@ class ContactController extends Controller
     return view('thanks');
     }
 
+
+    public function back(Request $request)
+    {
+        return redirect('/')->withInput($request->all());
+    }
 }

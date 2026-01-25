@@ -16,7 +16,6 @@ class AuthController extends Controller
     {
     return view('login');
     }
+    
 
 }
-
-// たぶんadminにAuthRequest $requestが必要（formRequestを使ったバリデーションができていない）

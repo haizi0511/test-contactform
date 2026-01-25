@@ -29,7 +29,9 @@ class ContactRequest extends FormRequest
             'last_name' => 'required',
             'gender' => 'required',
             'email' => 'required|email',
-            'tel' => 'required',
+            'tel1' => 'required',
+            'tel2' => 'required',
+            'tel3' => 'required',
             'address' => 'required',
             'detail' => 'required|max:120',
         ];
@@ -38,13 +40,15 @@ class ContactRequest extends FormRequest
     public function messages()
     {
         return [
-            'category_id.required' => '・お問い合わせの種類を選択してください　',
+            'category_id.required' => '・お問い合わせの種類を選択してください',
             'first_name.required' => '・名を入力してください',
             'last_name.required' => '・姓を入力してください',
             'gender.required' => '・性別を選択してください',
             'email.required' => '・メールアドレスを入力してください',
             'email.email' => '・メールアドレスはメール形式で入力してください',
-            'tel.required' => '・電話番号を入力してください',
+            'tel1.required' => '・電話番号を入力してください',
+            'tel2.required' => '・電話番号を入力してください',
+            'tel3.required' => '・電話番号を入力してください',
             'address.required' => '・住所を入力してください',
             'detail.required' => '・お問い合わせ内容を入力してください',
             'detail.max' => '・お問い合わせ内容は120文字以内で入力してください',

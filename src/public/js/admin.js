@@ -2,9 +2,18 @@ document.querySelectorAll('.detail-btn').forEach(btn => {
   btn.addEventListener('click', function (e) {
     e.preventDefault();
 
+    const gender = this.dataset.gender;
+    let genderText = 'その他';
+
+    if (gender === 'male') {
+      genderText = '男性';
+    } else if (gender === 'female') {
+      genderText = '女性';
+    }
+
     document.getElementById('m-id').value = this.dataset.id;
     document.getElementById('m-name').textContent = this.dataset.name;
-    document.getElementById('m-gender').textContent = this.dataset.gender;
+    document.getElementById('m-gender').textContent = genderText; 
     document.getElementById('m-email').textContent = this.dataset.email;
     document.getElementById('m-tel').textContent = this.dataset.tel;
     document.getElementById('m-address').textContent = this.dataset.address;

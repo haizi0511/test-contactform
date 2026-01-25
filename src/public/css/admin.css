@@ -1,40 +1,36 @@
-.Contact__alert--success {
-    padding: 10px 30px;
-    border-color: #badbcc;
-    background-color: #d1e7dd;
-    color: #0f5132;
-}
-
+/* ===== Layout ===== */
 .Contact__content {
     margin: 0 auto;
     padding: 30px 15px;
-    max-width: 1230px;
+    max-width: 100%;
 }
 
 .section__title {
-    margin: 0 auto;
     width: 70%;
+    margin: 0 auto;
     text-align: center;
+    font-family: 'Times New Roman', Times, serif;
 }
 
+/* ===== Search form ===== */
 .search-form {
+    width: 100%;
+    margin: 0 auto 15px;
     display: flex;
-    justify-content: space-between;
-    margin: 0 auto;
-    margin-bottom: 15px;
-    width: 70%;
+    justify-content: center;
     text-align: center;
 }
 
 .search-form__item {
-    display: flex;
     width: 70%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
 }
 
 .search-form__item-input {
-    margin-right: 10px;
     padding: 10px;
-    width: 70%;
+    width: 50%;
     height: 40px;
     border: 1px solid #8b7969;
     border-radius: 3px;
@@ -42,126 +38,142 @@
 
 .search-form__item-select {
     padding: 10px;
-    width: 30%;
+    width: 20%;
     height: 40px;
     border: 1px solid #8b7969;
     border-radius: 3px;
     appearance: none;
 }
 
+.search-form__item-select-category {
+    padding: 10px;
+    width: 40%;
+    height: 40px;
+    border: 1px solid #8b7969;
+    border-radius: 3px;
+}
+
 .search-form__button {
-    width: 20%;
+    display: flex;
+    gap: 10px;
+}
+
+/* ボタン共通（検索・リセット） */
+.search-form__button-submit,
+.search-form__button-submit-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 40px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    /* aタグ対策 */
 }
 
 .search-form__button-submit {
-    padding: 10px;
-    width: 100%;
-    height: 40px;
-    border: none;
-    border-radius: 3px;
-    background: #000;
+    background: #8b7969;
     color: #fff;
-    cursor: pointer;
 }
 
-.search-form__button-reset-submit {
-    padding: 10px;
-    width: 100%;
-    height: 40px;
-    border: none;
-    border-radius: 3px;
+.search-form__button-submit-reset {
     background: #d9c6b5;
     color: #fff;
-    cursor: pointer;
 }
 
-.Contact-table {
-    margin: 30px auto;
+/* ===== Toolbar (Export + Pagination) ===== */
+.admin-toolbar {
     width: 70%;
+    margin: 10px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.export__button {
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    background: #edeae6;
+    color: #8b7969;
+}
+
+/* ===== Table ===== */
+.Contact-table {
+    width: 70%;
+    margin: 30px auto;
     text-align: center;
 }
 
 .Contact-table__inner {
     width: 100%;
+    border-collapse: collapse;
+    border-left: 1px solid #8b7969;
+    border-right: 1px solid #8b7969;
 }
 
-.Contact-table__row {
-    border-bottom: 1px solid #ddd;
+.Contact-table__inner th,
+.Contact-table__inner td {
+    padding: 12px;
+    border-bottom: 1px solid #8b7969;
 }
 
 .Contact-table__header {
-    padding: 12px;
-    width: 20%;
-    text-align: left;
+    background: #8b7969;
+    color: #fff;
+    text-align: center;
     font-weight: bold;
 }
 
-.Contact-table__header-span {
-    margin-right: 40%;
+.Contact-table__row:hover {
+    background-color: #f5f5f5;
 }
 
-.Contact-table__item:first-of-type {
-    padding: 12px;
-    width: 90%;
+/* 詳細ボタン */
+.detail-btn {
+    padding: 8px 14px;
+    border: 1px solid #d9c6b5;
+    background: #f5f1ee;
+    color: #ad9f93;
+    border-radius: 3px;
+    cursor: pointer;
 }
 
-.update-form {
+/* ===== Pagination ===== */
+.pagination ul {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-.update-form__item {
-    width: 40%;
-    line-height: 50%;
-}
-
-.update-form__item-input {
-    width: 100%;
-    outline: none;
-    border: none;
-}
-
-.update-form__item-p {
-    text-align: left;
-    font-size: 13px;
-}
-
-.update-form__button {
-    width: 50px;
-}
-
-.update-form__button-submit {
-    padding: 5px;
-    width: 100%;
-    border: none;
+.pagination a,
+.pagination span {
+    display: inline-block;
+    padding: 4px 8px;
+    border: 1px solid #d9c6b5;
     border-radius: 3px;
-    background: #0000ff;
+    text-decoration: none;
+    color: #8b7969;
+    font-size: 12px;
+}
+
+.pagination .active span {
+    background: #8b7969;
     color: #fff;
-    cursor: pointer;
+    border-color: #8b7969;
 }
 
-.delete-form__button {
-    width: 50px;
-}
-
-.delete-form__button-submit {
-    padding: 5px;
-    width: 100%;
-    border: none;
-    border-radius: 3px;
-    background: #ff0000;
-    color: #fff;
-    cursor: pointer;
-}
-
+/* ===== Modal ===== */
 .modal {
     display: none;
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     z-index: 1000;
 }
 
@@ -175,9 +187,42 @@
     left: 50%;
     transform: translate(-50%, -50%);
 
-    background: #fff;
-    padding: 30px;
     width: 500px;
     max-width: 90%;
-    border-radius: 5px;
+    background: #fff;
+    padding: 30px 30px 24px;
+    border-radius: 6px;
+    border: 1px solid #8b7969;
+    box-sizing: border-box;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    font-size: 22px;
+    line-height: 32px;
+    color: #8b7969;
+}
+
+.modal-content form {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.delete-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 3px;
+    background: #ff0000;
+    color: #fff;
+    cursor: pointer;
 }

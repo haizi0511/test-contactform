@@ -18,8 +18,8 @@
           </div>
           <div class="form__group-content">
             <div class="form__input--name">
-              <input type="text" name="last_name" placeholder="例: 太郎" value="{{ old('last_name') }}">
-              <input type="text" name="first_name" placeholder="例: 山田" value="{{ old('first_name') }}">
+              <input type="text" name="last_name" placeholder="例: 山田" value="{{ old('last_name') }}">
+              <input type="text" name="first_name" placeholder="例: 太郎" value="{{ old('first_name') }}">
             </div>
             <div class="form__error">
               @error('last_name')
@@ -70,7 +70,7 @@
           </div>
           <div class="form__group-content">
             <div class="form__input--text">
-              <input type="email" name="email" placeholder="test@example.com" value="{{ old('email') }}">
+              <input type="email" name="email" placeholder="例.test@example.com" value="{{ old('email') }}">
             </div>
             <div class="form__error">
               @error('email')
@@ -87,13 +87,19 @@
           </div>
           <div class="form__group-content">
             <div class="form__input--tel">
-              <input type="text" name="tel1" placeholder="090" value="{{ old('tel1') }}">
+              <input type="text" name="tel1" placeholder="080" value="{{ old('tel1') }}">
               <input type="text" name="tel2" placeholder="1234" value="{{ old('tel2') }}">
               <input type="text" name="tel3" placeholder="5678" value="{{ old('tel3') }}">
             </div>
             <div class="form__error">
-              @error('tel')
-                {{ $message }} 
+              @error('tel1')
+                {{ $message }}
+              @enderror
+              @error('tel2')
+                {{ $message }}
+              @enderror
+              @error('tel3')
+                {{ $message }}
               @enderror
               <!--バリデーション機能を実装したら記述します。-->
             </div>
@@ -106,7 +112,7 @@
           </div>
           <div class="form__group-content">
             <div class="form__input--text">
-              <input type="text" name="address" placeholder="テスト太郎" value="{{ old('address') }}">
+              <input type="text" name="address" placeholder="例.東京都千駄ヶ谷1-2-3" value="{{ old('address') }}">
             </div>
             <div class="form__error">
               @error('address')
@@ -122,7 +128,7 @@
           </div>
           <div class="form__group-content">
             <div class="form__input--text">
-              <input type="text" name="building" placeholder="テスト太郎" value="{{ old('building') }}">
+              <input type="text" name="building" placeholder="例.千駄ヶ谷マンション101" value="{{ old('building') }}">
             </div>
           </div>
         </div>

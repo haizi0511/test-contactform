@@ -24,6 +24,7 @@ Dockerビルド<br>
 ・Laravel 8.83.29<br>
 ・MySQL 8.0.26<br>
 ・nginx 1.21.1<br>
+・JavaScript<br>
 
 ## ER図
 <img width="682" height="584" alt="ER図" src="https://github.com/user-attachments/assets/e249f049-0fc8-43d5-ad2e-223f5ac9574e" />
@@ -31,3 +32,5 @@ Dockerビルド<br>
 ## URL
 ・お問い合わせ画面（開発環境）：http://localhost/<br>
 ・ユーザー登録（開発環境）：http://localhost/register<br>
+・ログイン（開発環境）：http://localhost/login<br>
+

@@ -1,3 +1,24 @@
+body {
+    background: #f1ece6;
+}
+
+.header-nav__button {
+    padding: 6px 14px;
+    border: 1px solid #a49b93;
+    border-radius: 3px;
+    background: #f3f3f3;
+    color: #a49b93;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.header-nav__button:hover {
+    background: #a49b93;
+    color: #fff;
+}
+
 .login-form__content {
     margin: 0 auto;
     padding: 30px 15px;
@@ -7,16 +28,25 @@
 .login-form__heading {
     margin-bottom: 20px;
     text-align: center;
+    color: #8b7969;
+    font-family: 'Times New Roman', Times, serif;
 }
 
 .form {
     margin: 0 auto;
-    width: 25%;
+    width: 50%;
     text-align: center;
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 5px;
+    border: 1px solid #a49b93;
 }
 
 .form__group {
+    width: 70%;
     margin-bottom: 5px;
+    margin: 0 auto 5px;
+    color: #8b7969;
 }
 
 .form__group-title {
@@ -33,10 +63,9 @@
     padding: 10px;
     width: 100%;
     height: 40px;
-    border: 1px solid #ddd;
+    border: none;
     border-radius: 3px;
-
-    appearance: none;
+    background: #f3f3f3;
 }
 
 .form__button {
@@ -49,7 +78,7 @@
     height: 50px;
     border: none;
     border-radius: 3px;
-    background: #000;
+    background: #a49b93;
     color: #fff;
     cursor: pointer;
 }

@@ -4,6 +4,12 @@
 <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 @endsection
 
+@section('login-register-button')
+<li class="header-nav__item">
+ <a href="/register" class="header-nav__button">register</a>
+</li>
+@endsection
+
 @section('content')
 <div class="login-form__content">
   <div class="login-form__heading">
